@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeOptix — Compiler Optimization &amp; Visualization</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo-badge">&lt;/&gt;</div>
+        <div>
+          <h1>CodeOptix</h1>
+          <p class="subtitle">Intelligent Compiler Optimization &amp; Visualization System</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="btn btn-secondary" type="button" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Editor Panel -->
+    <section class="card editor-card">
+      <div class="card-header">
+        <h2>Source Code</h2>
+        <div class="controls">
+          <select id="exampleSelect" class="select-input" aria-label="Load example program">
+            <option value="">Load an example...</option>
+          </select>
+          <button id="compileBtn" class="btn btn-primary" type="button">
+            <span class="btn-spinner" id="btnSpinner" hidden></span>
+            <span id="btnText">Optimize</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-wrapper">
+        <div id="lineNumbers" class="line-numbers" aria-hidden="true">1</div>
+        <textarea
+          id="codeEditor"
+          class="code-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Write your program here, e.g.:&#10;a = 2 + 3;&#10;b = a * 4;&#10;print(b);"
+        ></textarea>
+      </div>
+
+      <div id="errorBox" class="error-box" role="alert" hidden>
+        <strong>Compilation Error</strong>
+        <span id="errorMessage"></span>
+      </div>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="card results-card" id="resultsSection">
+      <nav class="tabs" role="tablist" aria-label="Compiler phases">
+        <button class="tab-btn active" data-tab="comparison" role="tab" aria-selected="true">Comparison &amp; Stats</button>
+        <button class="tab-btn" data-tab="steps" role="tab" aria-selected="false">Optimization Steps</button>
+        <button class="tab-btn" data-tab="tac" role="tab" aria-selected="false">Original TAC</button>
+        <button class="tab-btn" data-tab="ast" role="tab" aria-selected="false">AST</button>
+        <button class="tab-btn" data-tab="tokens" role="tab" aria-selected="false">Tokens</button>
+        <button class="tab-btn" data-tab="output" role="tab" aria-selected="false">Output Check</button>
+      </nav>
+
+      <!-- 1. Final Comparison & Stats -->
+      <div class="tab-panel active" id="tab-comparison">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="chart-card">
+          <h3>Changes per Optimization Pass</h3>
+          <div id="passChart" class="bar-chart"></div>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-col">
+            <h3>Original TAC</h3>
+            <div id="diffBefore" class="code-list"></div>
+          </div>
+          <div class="diff-col">
+            <h3>Optimized TAC</h3>
+            <div id="diffAfter" class="code-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Optimization Steps -->
+      <div class="tab-panel" id="tab-steps">
+        <div id="stepsContainer" class="steps-grid"></div>
+      </div>
+
+      <!-- 3. Original TAC -->
+      <div class="tab-panel" id="tab-tac">
+        <h3>Generated Three Address Code (Before Optimization)</h3>
+        <div id="tacList" class="code-list"></div>
+      </div>
+
+      <!-- 4. AST -->
+      <div class="tab-panel" id="tab-ast">
+        <div class="ast-header">
+          <h3>Abstract Syntax Tree</h3>
+          <span class="hint">Scroll horizontally/vertically if the tree is large</span>
+        </div>
+        <div id="astContainer" class="ast-container"></div>
+      </div>
+
+      <!-- 5. Tokens -->
+      <div class="tab-panel" id="tab-tokens">
+        <h3>Lexical Tokens</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Line</th>
+              </tr>
+            </thead>
+            <tbody id="tokensBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Output Check -->
+      <div class="tab-panel" id="tab-output">
+        <div id="outputBanner" class="output-banner"></div>
+        <div class="diff-grid">
+          <div class="diff-col">
+            <h3>Output Before Optimization</h3>
+            <pre id="outputBefore" class="output-pre"></pre>
+          </div>
+          <div class="diff-col">
+            <h3>Output After Optimization</h3>
+            <pre id="outputAfter" class="output-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
